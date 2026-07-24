@@ -2,6 +2,9 @@ import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { getMyProjects } from '../api/projects';
 import CreateProjectModal from '../components/CreateProjectModal';
+import Navbar from '../components/Navbar';
+import Button from '../components/ui/Button';
+import Badge from '../components/ui/Badge';
 
 const Projects = () => {
   const [projects, setProjects] = useState([]);
@@ -23,49 +26,50 @@ const Projects = () => {
     setProjects((prev) => [newProject, ...prev]);
   };
 
-  if (loading) return <div className="p-8">Loading projects...</div>;
-
   return (
-    <div className="p-8 max-w-4xl mx-auto">
-      <div className="flex justify-between items-center mb-6">
-        <h1 className="text-2xl font-bold">My Projects</h1>
-        <button
-          onClick={() => setShowModal(true)}
-          className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700"
-        >
-          + Create Project
-        </button>
-      </div>
+    <div className="min-h-screen bg-background">
+      <Navbar />
 
-      {projects.length === 0 ? (
-        <p className="text-gray-500">
-          You don't have any projects yet. Create one to get started.
-        </p>
-      ) : (
-        <div className="grid gap-4">
-          {projects.map((project) => (
-            <Link
-              key={project._id}
-              to={`/projects/${project._id}`}
-              className="block border rounded-lg p-4 hover:shadow-md transition"
-            >
-              <div className="flex justify-between items-start">
-                <div>
-                  <h2 className="text-lg font-semibold">{project.title}</h2>
-                  <p className="text-gray-600 text-sm">{project.description}</p>
-                </div>
-                <span className="text-xs bg-gray-100 px-2 py-1 rounded capitalize">
-                  {project.visibility}
-                </span>
-              </div>
-              <p className="text-xs text-gray-400 mt-2">
-                {project.members.length} member
-                {project.members.length !== 1 ? 's' : ''}
-              </p>
-            </Link>
-          ))}
+      <div className="p-8 max-w-4xl mx-auto">
+        <div className="flex justify-between items-center mb-6">
+          <h1 className="text-2xl font-bold tracking-tight">My Projects</h1>
+          <Button onClick={() => setShowModal(true)}>+ Create Project</Button>
         </div>
-      )}
+
+        {loading ? (
+          <p className="text-text-secondary text-sm">Loading projects...</p>
+        ) : projects.length === 0 ? (
+          <div className="bg-surface border border-border rounded-xl p-8 text-center">
+            <p className="text-text-secondary text-sm">
+              You don't have any projects yet. Create one to get started.
+            </p>
+          </div>
+        ) : (
+          <div className="grid gap-3">
+            {projects.map((project) => (
+              <Link
+                key={project._id}
+                to={`/projects/${project._id}`}
+                className="block bg-surface border border-border rounded-lg p-4 hover:shadow-sm transition"
+              >
+                <div className="flex justify-between items-start">
+                  <div>
+                    <h2 className="text-base font-semibold">{project.title}</h2>
+                    <p className="text-text-secondary text-sm mt-0.5">
+                      {project.description}
+                    </p>
+                  </div>
+                  <Badge color="brand">{project.visibility}</Badge>
+                </div>
+                <p className="text-xs text-text-secondary mt-3">
+                  {project.members.length} member
+                  {project.members.length !== 1 ? 's' : ''}
+                </p>
+              </Link>
+            ))}
+          </div>
+        )}
+      </div>
 
       {showModal && (
         <CreateProjectModal

@@ -8,6 +8,10 @@ import {
   deleteProject,
   leaveProject,
 } from '../api/projects';
+import TaskBoard from '../components/TaskBoard';
+import Navbar from '../components/Navbar';
+import Button from '../components/ui/Button';
+import Badge from '../components/ui/Badge';
 
 const ProjectDetail = () => {
   const { id } = useParams();
@@ -30,8 +34,20 @@ const ProjectDetail = () => {
     fetchProject();
   }, [id]);
 
-  if (loading) return <div className="p-8">Loading...</div>;
-  if (!project) return <div className="p-8">Project not found</div>;
+  if (loading)
+    return (
+      <div className="min-h-screen bg-background">
+        <Navbar />
+        <div className="p-8 text-text-secondary text-sm">Loading...</div>
+      </div>
+    );
+  if (!project)
+    return (
+      <div className="min-h-screen bg-background">
+        <Navbar />
+        <div className="p-8 text-text-secondary text-sm">Project not found</div>
+      </div>
+    );
 
   const isOwner = project.owner._id === user._id;
 
@@ -69,86 +85,87 @@ const ProjectDetail = () => {
   };
 
   return (
-    <div className="p-8 max-w-3xl mx-auto">
-      <div className="flex justify-between items-start mb-6">
-        <div>
-          <h1 className="text-2xl font-bold">{project.title}</h1>
-          <p className="text-gray-600">{project.description}</p>
-          <span className="inline-block mt-2 text-xs bg-gray-100 px-2 py-1 rounded capitalize">
-            {project.visibility}
-          </span>
+    <div className="min-h-screen bg-background">
+      <Navbar />
+
+      <div className="p-8 max-w-3xl mx-auto">
+        <div className="flex justify-between items-start mb-6">
+          <div>
+            <h1 className="text-2xl font-bold tracking-tight">{project.title}</h1>
+            <p className="text-text-secondary text-sm mt-1">
+              {project.description}
+            </p>
+            <Badge color="brand" className="mt-3">
+              {project.visibility}
+            </Badge>
+          </div>
+
+          {isOwner ? (
+            <Button variant="danger" size="sm" onClick={handleDeleteProject}>
+              Delete Project
+            </Button>
+          ) : (
+            <Button variant="secondary" size="sm" onClick={handleLeave}>
+              Leave Project
+            </Button>
+          )}
         </div>
 
-        {isOwner ? (
-          <button
-            onClick={handleDeleteProject}
-            className="text-red-600 border border-red-600 px-3 py-1.5 rounded hover:bg-red-50 text-sm"
-          >
-            Delete Project
-          </button>
-        ) : (
-          <button
-            onClick={handleLeave}
-            className="text-gray-600 border px-3 py-1.5 rounded hover:bg-gray-50 text-sm"
-          >
-            Leave Project
-          </button>
+        {error && (
+          <p className="bg-red-50 text-red-700 text-sm p-2.5 rounded-lg mb-4">
+            {error}
+          </p>
         )}
-      </div>
 
-      {error && (
-        <p className="bg-red-100 text-red-700 text-sm p-2 rounded mb-4">
-          {error}
-        </p>
-      )}
+        <div className="border-t border-border pt-6">
+          <h2 className="text-base font-semibold tracking-tight mb-3">
+            Members
+          </h2>
+          <ul className="space-y-2 mb-5">
+            {project.members.map((m) => (
+              <li
+                key={m._id}
+                className="flex justify-between items-center bg-surface border border-border rounded-lg p-3.5"
+              >
+                <div>
+                  <p className="font-medium text-sm">{m.user.name}</p>
+                  <p className="text-xs text-text-secondary">{m.user.email}</p>
+                </div>
+                <div className="flex items-center gap-3">
+                  <Badge color={m.role === 'owner' ? 'brand' : 'gray'}>
+                    {m.role}
+                  </Badge>
+                  {isOwner && m.role !== 'owner' && (
+                    <button
+                      onClick={() => handleRemoveMember(m.user._id)}
+                      className="text-red-600 text-xs hover:underline"
+                    >
+                      Remove
+                    </button>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ul>
 
-      <div className="border-t pt-6">
-        <h2 className="text-lg font-semibold mb-3">Members</h2>
-        <ul className="space-y-2 mb-6">
-          {project.members.map((m) => (
-            <li
-              key={m._id}
-              className="flex justify-between items-center border rounded p-3"
-            >
-              <div>
-                <p className="font-medium">{m.user.name}</p>
-                <p className="text-sm text-gray-500">{m.user.email}</p>
-              </div>
-              <div className="flex items-center gap-3">
-                <span className="text-xs bg-gray-100 px-2 py-1 rounded capitalize">
-                  {m.role}
-                </span>
-                {isOwner && m.role !== 'owner' && (
-                  <button
-                    onClick={() => handleRemoveMember(m.user._id)}
-                    className="text-red-600 text-sm hover:underline"
-                  >
-                    Remove
-                  </button>
-                )}
-              </div>
-            </li>
-          ))}
-        </ul>
+          {isOwner && (
+            <form onSubmit={handleInvite} className="flex gap-2">
+              <input
+                type="email"
+                placeholder="Invite by email"
+                value={inviteEmail}
+                onChange={(e) => setInviteEmail(e.target.value)}
+                className="flex-1 border border-border rounded-lg p-2.5 text-sm focus:outline-none focus:ring-1 focus:ring-brand"
+                required
+              />
+              <Button type="submit">Invite</Button>
+            </form>
+          )}
+        </div>
 
-        {isOwner && (
-          <form onSubmit={handleInvite} className="flex gap-2">
-            <input
-              type="email"
-              placeholder="Invite by email"
-              value={inviteEmail}
-              onChange={(e) => setInviteEmail(e.target.value)}
-              className="flex-1 border rounded p-2"
-              required
-            />
-            <button
-              type="submit"
-              className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700"
-            >
-              Invite
-            </button>
-          </form>
-        )}
+        <div className="border-t border-border pt-6 mt-6">
+          <TaskBoard projectId={id} members={project.members} />
+        </div>
       </div>
     </div>
   );

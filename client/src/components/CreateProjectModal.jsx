@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { createProject } from '../api/projects';
+import Button from './ui/Button';
 
 const CreateProjectModal = ({ onClose, onCreated }) => {
   const [title, setTitle] = useState('');
@@ -7,6 +8,10 @@ const CreateProjectModal = ({ onClose, onCreated }) => {
   const [visibility, setVisibility] = useState('private');
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
+
+  const inputClass =
+    'w-full border border-border rounded-lg p-2.5 text-sm focus:outline-none focus:ring-1 focus:ring-brand';
+  const labelClass = 'block text-sm font-medium text-text-primary mb-1.5';
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -24,59 +29,53 @@ const CreateProjectModal = ({ onClose, onCreated }) => {
   };
 
   return (
-    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
-      <div className="bg-white rounded-lg shadow-lg w-full max-w-md p-6">
-        <h2 className="text-xl font-bold mb-4">Create New Project</h2>
+    <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4">
+      <div className="bg-surface rounded-xl shadow-lg w-full max-w-md p-6">
+        <h2 className="text-lg font-semibold tracking-tight mb-5">
+          Create New Project
+        </h2>
 
         {error && (
-          <p className="bg-red-100 text-red-700 text-sm p-2 rounded mb-4">
+          <p className="bg-red-50 text-red-700 text-sm p-2.5 rounded-lg mb-4">
             {error}
           </p>
         )}
 
         <form onSubmit={handleSubmit}>
-          <label className="block text-sm font-medium mb-1">Title</label>
+          <label className={labelClass}>Title</label>
           <input
             type="text"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            className="w-full border rounded p-2 mb-4"
+            className={`${inputClass} mb-4`}
             required
           />
 
-          <label className="block text-sm font-medium mb-1">Description</label>
+          <label className={labelClass}>Description</label>
           <textarea
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            className="w-full border rounded p-2 mb-4"
+            className={`${inputClass} mb-4`}
             rows={3}
           />
 
-          <label className="block text-sm font-medium mb-1">Visibility</label>
+          <label className={labelClass}>Visibility</label>
           <select
             value={visibility}
             onChange={(e) => setVisibility(e.target.value)}
-            className="w-full border rounded p-2 mb-6"
+            className={`${inputClass} mb-6`}
           >
             <option value="private">Private</option>
             <option value="public">Public</option>
           </select>
 
           <div className="flex justify-end gap-3">
-            <button
-              type="button"
-              onClick={onClose}
-              className="px-4 py-2 rounded border hover:bg-gray-50"
-            >
+            <Button type="button" variant="secondary" onClick={onClose}>
               Cancel
-            </button>
-            <button
-              type="submit"
-              disabled={submitting}
-              className="px-4 py-2 rounded bg-blue-600 text-white hover:bg-blue-700 disabled:opacity-50"
-            >
+            </Button>
+            <Button type="submit" disabled={submitting}>
               {submitting ? 'Creating...' : 'Create'}
-            </button>
+            </Button>
           </div>
         </form>
       </div>

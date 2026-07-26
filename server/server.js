@@ -7,6 +7,7 @@ const projectRoutes = require('./routes/projectRoutes');
 const projectTaskRoutes = require('./routes/projectTaskRoutes');
 const taskRoutes = require('./routes/taskRoutes');
 const commentRoutes = require('./routes/commentRoutes');
+const analyticsRoutes = require('./routes/analyticsRoutes');
 const { notFound, errorHandler } = require('./middleware/errorMiddleware');
 dotenv.config();
 connectDB();
@@ -24,6 +25,7 @@ app.use('/api/projects', projectRoutes);
 app.use('/api/projects/:id/tasks', projectTaskRoutes);
 app.use('/api/tasks', taskRoutes);
 app.use('/api/comments', commentRoutes);
+app.use('/api/projects/:id/analytics', analyticsRoutes);
 
 app.use(notFound);
 app.use(errorHandler);

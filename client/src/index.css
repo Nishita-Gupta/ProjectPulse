@@ -1,20 +1,25 @@
 @import "tailwindcss";
 
 @theme {
-  --color-background: #fafafa;
+  --color-background: #fafaf9;
   --color-surface: #ffffff;
-  --color-border: #e4e4e7;
-  --color-text-primary: #18181b;
-  --color-text-secondary: #71717a;
+  --color-border: #e4e4df;
+  --color-text-primary: #1c231d;
+  --color-text-secondary: #6b7568;
 
   --color-brand: #2f6b4f;
-  --color-brand-dark: #24543e;
+  --color-brand-dark: #1f4935;
   --color-brand-light: #e6f0ea;
+
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
 }
 
 body {
   background-color: var(--color-background);
   color: var(--color-text-primary);
+  font-family: var(--font-sans);
 }
 
 /* Signature element: pulsing dot for "in-progress" / active work items */
@@ -36,4 +41,25 @@ body {
   border-radius: 9999px;
   background-color: var(--color-brand);
   animation: pulse-dot 1.8s ease-in-out infinite;
+}
+
+/* Eyebrow label pattern: small-caps label + thin rule, used before section headers */
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  margin-bottom: 12px;
+}
+
+.eyebrow::before {
+  content: '';
+  width: 20px;
+  height: 1px;
+  background-color: var(--color-text-secondary);
 }

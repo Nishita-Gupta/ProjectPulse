@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import {
   getProjectById,
@@ -100,15 +100,20 @@ const ProjectDetail = () => {
             </Badge>
           </div>
 
-          {isOwner ? (
-            <Button variant="danger" size="sm" onClick={handleDeleteProject}>
-              Delete Project
-            </Button>
-          ) : (
-            <Button variant="secondary" size="sm" onClick={handleLeave}>
-              Leave Project
-            </Button>
-          )}
+          <div className="flex items-center gap-2">
+            <Link to={`/projects/${id}/analytics`}>
+              <Button variant="secondary" size="sm">View Analytics</Button>
+            </Link>
+            {isOwner ? (
+              <Button variant="danger" size="sm" onClick={handleDeleteProject}>
+                Delete Project
+              </Button>
+            ) : (
+              <Button variant="secondary" size="sm" onClick={handleLeave}>
+                Leave Project
+              </Button>
+            )}
+          </div>
         </div>
 
         {error && (

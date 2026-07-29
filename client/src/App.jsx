@@ -7,6 +7,7 @@ import Dashboard from './pages/Dashboard';
 import Projects from './pages/Projects';
 import ProjectDetail from './pages/ProjectDetail';
 import TaskDetail from './pages/TaskDetail';
+import ProjectAnalytics from './pages/ProjectAnalytics';
 
 function App() {
   return (
@@ -48,6 +49,14 @@ function App() {
             }
           />
           <Route path="/" element={<Navigate to="/dashboard" replace />} />
+          <Route
+            path="/projects/:id/analytics"
+            element={
+              <ProtectedRoute>
+                <ProjectAnalytics />
+              </ProtectedRoute>
+            }
+          />
         </Routes>
       </AuthProvider>
     </BrowserRouter>

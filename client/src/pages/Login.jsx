@@ -32,11 +32,14 @@ const Login = () => {
     <div className="flex items-center justify-center min-h-screen bg-background px-4">
       <form
         onSubmit={handleSubmit}
-        className="bg-surface p-8 rounded-xl shadow-sm border border-border w-full max-w-sm"
+        className="bg-surface p-8 rounded-2xl shadow-sm border border-border w-full max-w-sm"
       >
-        <h1 className="text-2xl font-bold tracking-tight mb-1">Welcome back</h1>
+        <div className="eyebrow">Welcome back</div>
+        <h1 className="font-display text-2xl font-semibold tracking-tight mb-1">
+          Log in to Project<span className="text-brand">Pulse</span>
+        </h1>
         <p className="text-text-secondary text-sm mb-6">
-          Log in to continue to ProjectPulse
+          Track your team's progress, one task at a time.
         </p>
 
         {error && (

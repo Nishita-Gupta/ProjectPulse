@@ -1,7 +1,8 @@
 const User = require('../models/User');
 const generateToken = require('../utils/generateToken');
 const asyncHandler = require('../utils/asyncHandler');
-
+const { OAuth2Client } = require('google-auth-library');
+const googleClient = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
 // @desc    Register a new user
 // @route   POST /api/auth/signup
 // @access  Public
@@ -65,4 +66,50 @@ const getMe = asyncHandler(async (req, res) => {
   res.json(user);
 });
 
-module.exports = { signup, login, getMe };
+// @desc    Login or register via Google OAuth
+// @route   POST /api/auth/google
+// @access  Public
+const googleAuth = asyncHandler(async (req, res) => {
+  const { credential } = req.body;
+
+  if (!credential) {
+    res.status(400);
+    throw new Error('Google credential is required');
+  }
+
+  // Verify the ID token's signature and audience with Google's servers.
+  // This proves the token genuinely came from Google and wasn't forged.
+  const ticket = await googleClient.verifyIdToken({
+    idToken: credential,
+    audience: process.env.GOOGLE_CLIENT_ID,
+  });
+
+  const payload = ticket.getPayload();
+  const { email, name, sub: googleId } = payload;
+
+  let user = await User.findOne({ email });
+
+  if (!user) {
+    // First time signing in with this Google account — create a new user
+    user = await User.create({
+      name,
+      email,
+      authProvider: 'google',
+      googleId,
+    });
+  } else if (user.authProvider === 'local') {
+    // An account with this email already exists via normal signup.
+    // Link the Google ID so they can use either method going forward.
+    user.googleId = googleId;
+    await user.save();
+  }
+
+  res.json({
+    _id: user._id,
+    name: user.name,
+    email: user.email,
+    token: generateToken(user._id),
+  });
+});
+
+module.exports = { signup, login, getMe, googleAuth };

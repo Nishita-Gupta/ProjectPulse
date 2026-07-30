@@ -31,15 +31,20 @@ const Projects = () => {
       <Navbar />
 
       <div className="p-8 max-w-4xl mx-auto">
-        <div className="flex justify-between items-center mb-6">
-          <h1 className="text-2xl font-bold tracking-tight">My Projects</h1>
+        <div className="flex justify-between items-end mb-8">
+          <div>
+            <div className="eyebrow">Workspace</div>
+            <h1 className="font-display text-3xl font-semibold tracking-tight">
+              My Projects
+            </h1>
+          </div>
           <Button onClick={() => setShowModal(true)}>+ Create Project</Button>
         </div>
 
         {loading ? (
           <p className="text-text-secondary text-sm">Loading projects...</p>
         ) : projects.length === 0 ? (
-          <div className="bg-surface border border-border rounded-xl p-8 text-center">
+          <div className="bg-surface border border-border rounded-2xl p-10 text-center">
             <p className="text-text-secondary text-sm">
               You don't have any projects yet. Create one to get started.
             </p>
@@ -50,18 +55,18 @@ const Projects = () => {
               <Link
                 key={project._id}
                 to={`/projects/${project._id}`}
-                className="block bg-surface border border-border rounded-lg p-4 hover:shadow-sm transition"
+                className="block bg-surface border border-border rounded-xl p-4 hover:shadow-sm transition"
               >
                 <div className="flex justify-between items-start">
                   <div>
-                    <h2 className="text-base font-semibold">{project.title}</h2>
+                    <h2 className="font-medium text-base">{project.title}</h2>
                     <p className="text-text-secondary text-sm mt-0.5">
                       {project.description}
                     </p>
                   </div>
                   <Badge color="brand">{project.visibility}</Badge>
                 </div>
-                <p className="text-xs text-text-secondary mt-3">
+                <p className="font-mono text-xs text-text-secondary mt-3">
                   {project.members.length} member
                   {project.members.length !== 1 ? 's' : ''}
                 </p>

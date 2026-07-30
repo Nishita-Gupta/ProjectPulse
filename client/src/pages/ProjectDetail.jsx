@@ -12,6 +12,7 @@ import TaskBoard from '../components/TaskBoard';
 import Navbar from '../components/Navbar';
 import Button from '../components/ui/Button';
 import Badge from '../components/ui/Badge';
+import EditProjectModal from '../components/Editprojectmodal';
 
 const ProjectDetail = () => {
   const { id } = useParams();
@@ -22,6 +23,7 @@ const ProjectDetail = () => {
   const [loading, setLoading] = useState(true);
   const [inviteEmail, setInviteEmail] = useState('');
   const [error, setError] = useState('');
+  const [showEditModal, setShowEditModal] = useState(false);
 
   const fetchProject = async () => {
     setLoading(true);
@@ -91,8 +93,11 @@ const ProjectDetail = () => {
       <div className="p-8 max-w-3xl mx-auto">
         <div className="flex justify-between items-start mb-6">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight">{project.title}</h1>
-            <p className="text-text-secondary text-sm mt-1">
+            <div className="eyebrow">Project</div>
+            <h1 className="font-display text-3xl font-semibold tracking-tight">
+              {project.title}
+            </h1>
+            <p className="text-text-secondary text-sm mt-1.5">
               {project.description}
             </p>
             <Badge color="brand" className="mt-3">
@@ -104,6 +109,11 @@ const ProjectDetail = () => {
             <Link to={`/projects/${id}/analytics`}>
               <Button variant="secondary" size="sm">View Analytics</Button>
             </Link>
+            {isOwner && (
+              <Button variant="secondary" size="sm" onClick={() => setShowEditModal(true)}>
+                Edit Project
+              </Button>
+            )}
             {isOwner ? (
               <Button variant="danger" size="sm" onClick={handleDeleteProject}>
                 Delete Project
@@ -123,7 +133,8 @@ const ProjectDetail = () => {
         )}
 
         <div className="border-t border-border pt-6">
-          <h2 className="text-base font-semibold tracking-tight mb-3">
+          <div className="eyebrow">Team</div>
+          <h2 className="font-display text-xl font-semibold tracking-tight mb-3">
             Members
           </h2>
           <ul className="space-y-2 mb-5">
@@ -172,6 +183,14 @@ const ProjectDetail = () => {
           <TaskBoard projectId={id} members={project.members} />
         </div>
       </div>
+
+      {showEditModal && (
+        <EditProjectModal
+          project={project}
+          onClose={() => setShowEditModal(false)}
+          onUpdated={(updated) => setProject(updated)}
+        />
+      )}
     </div>
   );
 };

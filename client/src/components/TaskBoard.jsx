@@ -47,7 +47,10 @@ const TaskBoard = ({ projectId, members }) => {
   return (
     <div>
       <div className="flex justify-between items-center mb-5">
-        <h2 className="text-lg font-semibold tracking-tight">Tasks</h2>
+        <div>
+          <div className="eyebrow">Board</div>
+            <h2 className="font-display text-xl font-semibold tracking-tight">Tasks</h2>
+          </div>
         <Button onClick={() => setShowModal(true)} size="sm">
           + Add Task
         </Button>

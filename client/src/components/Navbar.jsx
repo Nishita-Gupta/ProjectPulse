@@ -11,8 +11,8 @@ const Navbar = () => {
   };
 
   return (
-    <nav className="bg-surface border-b border-border px-6 py-3 flex justify-between items-center">
-      <Link to="/dashboard" className="font-bold text-lg tracking-tight">
+    <nav className="bg-surface border-b border-border px-6 py-3.5 flex justify-between items-center">
+      <Link to="/dashboard" className="font-display text-lg font-semibold tracking-tight">
         Project<span className="text-brand">Pulse</span>
       </Link>
 
@@ -23,11 +23,8 @@ const Navbar = () => {
         <Link to="/projects" className="text-text-secondary hover:text-text-primary transition">
           Projects
         </Link>
-        <span className="text-text-secondary">{user?.name}</span>
-        <button
-          onClick={handleLogout}
-          className="text-red-600 hover:underline"
-        >
+        <span className="font-mono text-xs text-text-secondary">{user?.name}</span>
+        <button onClick={handleLogout} className="text-red-600 hover:underline">
           Logout
         </button>
       </div>

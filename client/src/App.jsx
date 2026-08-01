@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, Link } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import ProtectedRoute from './routes/ProtectedRoute';
 import Signup from './pages/Signup';
@@ -49,6 +49,20 @@ function App() {
             }
           />
           <Route path="/" element={<Navigate to="/dashboard" replace />} />
+          <Route
+            path="*"
+            element={
+              <div className="min-h-screen flex items-center justify-center bg-background">
+                <div className="text-center">
+                  <p className="font-display text-4xl font-semibold mb-2">404</p>
+                  <p className="text-text-secondary text-sm mb-4">Page not found</p>
+                  <Link to="/dashboard" className="text-brand hover:underline text-sm">
+                    Go to Dashboard
+                  </Link>
+                </div>
+              </div>
+            }
+          />
           <Route
             path="/projects/:id/analytics"
             element={

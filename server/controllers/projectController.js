@@ -8,7 +8,7 @@ const asyncHandler = require('../utils/asyncHandler');
 const createProject = asyncHandler(async (req, res) => {
   const { title, description, visibility } = req.body;
 
-  if (!title) {
+  if (!title || !title.trim()) {
     res.status(400);
     throw new Error('Project title is required');
   }

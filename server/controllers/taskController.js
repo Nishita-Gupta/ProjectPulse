@@ -1,15 +1,26 @@
 const Task = require('../models/Task');
 const asyncHandler = require('../utils/asyncHandler');
-
+const Project = require('../models/Project');
 // @desc    Create a task within a project
 // @route   POST /api/projects/:id/tasks
 // @access  Private (must be a project member)
 const createTask = asyncHandler(async (req, res) => {
   const { title, description, priority, dueDate, labels, assignedTo } = req.body;
 
-  if (!title) {
+  if (!title || !title.trim()) {
     res.status(400);
     throw new Error('Task title is required');
+  }
+
+  if (assignedTo) {
+    const project = await Project.findById(req.params.id);
+    const isMember = project.members.some(
+      (m) => m.user.toString() === assignedTo
+    );
+    if (!isMember) {
+      res.status(400);
+      throw new Error('Cannot assign task to a user who is not a project member');
+    }
   }
 
   const task = await Task.create({
@@ -22,7 +33,6 @@ const createTask = asyncHandler(async (req, res) => {
     project: req.params.id,
     createdBy: req.user._id,
   });
-
   const populated = await task.populate('assignedTo', 'name email');
   res.status(201).json(populated);
 });
@@ -67,6 +77,17 @@ const updateTask = asyncHandler(async (req, res) => {
   }
 
   const { title, description, status, priority, dueDate, labels, assignedTo } = req.body;
+
+  if (assignedTo) {
+    const project = await Project.findById(task.project);
+    const isMember = project.members.some(
+      (m) => m.user.toString() === assignedTo
+    );
+    if (!isMember) {
+      res.status(400);
+      throw new Error('Cannot assign task to a user who is not a project member');
+    }
+  }
 
   task.title = title ?? task.title;
   task.description = description ?? task.description;

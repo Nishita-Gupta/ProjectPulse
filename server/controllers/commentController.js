@@ -8,7 +8,7 @@ const asyncHandler = require('../utils/asyncHandler');
 const addComment = asyncHandler(async (req, res) => {
   const { message } = req.body;
 
-  if (!message) {
+  if (!message || !message.trim()) {
     res.status(400);
     throw new Error('Comment message is required');
   }

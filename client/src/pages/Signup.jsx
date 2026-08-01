@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
+import { GoogleLogin } from '@react-oauth/google';
 import { useAuth } from '../context/AuthContext';
 import Button from '../components/ui/Button';
 
@@ -9,7 +10,7 @@ const Signup = () => {
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
-  const { signup } = useAuth();
+  const { signup, googleLogin } = useAuth();
   const navigate = useNavigate();
 
   const inputClass =
@@ -26,6 +27,16 @@ const Signup = () => {
       setError(err.response?.data?.message || 'Signup failed');
     } finally {
       setSubmitting(false);
+    }
+  };
+
+  const handleGoogleSuccess = async (credentialResponse) => {
+    setError('');
+    try {
+      await googleLogin(credentialResponse.credential);
+      navigate('/dashboard');
+    } catch (err) {
+      setError('Google login failed');
     }
   };
 
@@ -82,6 +93,19 @@ const Signup = () => {
           <Button type="submit" disabled={submitting} className="w-full mb-4">
             {submitting ? 'Creating account...' : 'Sign Up'}
           </Button>
+
+          <div className="flex items-center gap-3 my-4">
+            <div className="flex-1 h-px bg-border" />
+            <span className="text-xs text-text-secondary">OR</span>
+            <div className="flex-1 h-px bg-border" />
+          </div>
+
+          <div className="flex justify-center mb-4">
+            <GoogleLogin
+              onSuccess={handleGoogleSuccess}
+              onError={() => setError('Google login failed')}
+            />
+          </div>
 
           <p className="text-sm text-center text-text-secondary">
             Already have an account?{' '}
